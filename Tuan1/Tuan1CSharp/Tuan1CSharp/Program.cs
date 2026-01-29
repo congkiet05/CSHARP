@@ -2,6 +2,9 @@
 
 class Program
 {
+    static string hoTenSV = "Đặng Công Kiệt";
+    static string msv = "23115053122115";
+
     static void Main(string[] args)
     {
         // Thiết lập Unicode để nhập/xuất tiếng Việt không bị lỗi font
@@ -11,35 +14,32 @@ class Program
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("=== MENU BÀI TẬP CHUỖI ===");
-            Console.WriteLine("1. Chuẩn hoá họ tên");
-            Console.WriteLine("2. Đếm số từ trong chuỗi");
-            Console.WriteLine("3. Kiểm tra chuỗi đối xứng");
+            Console.WriteLine("=== MENU BÀI TẬP MẢNG & CHUỖI ===");
+            Console.WriteLine("4. Tính tổng mảng số nguyên");
+            Console.WriteLine("5. Tìm giá trị lớn nhất trong mảng");
+            Console.WriteLine("6. Đếm số phần tử chẵn");
+            Console.WriteLine("7. Tách họ tên thành mảng");
+            Console.WriteLine("8. Tìm từ dài nhất trong chuỗi");
+            Console.WriteLine("9. Đếm số chuỗi khác null/rỗng");
             Console.WriteLine("0. Thoát");
-            Console.Write("Chọn bài tập (0-3): ");
+            Console.Write("Chọn bài tập (0-9): ");
 
             string choice = Console.ReadLine();
             Console.WriteLine("--------------------------");
 
             switch (choice)
             {
-                case "1":
-                    Bai1_ChuanHoaHoTen();
-                    break;
-                case "2":
-                    Bai2_DemSoTu();
-                    break;
-                case "3":
-                    Bai3_KiemTraDoiXung();
-                    break;
-                case "0":
-                    return;
-                default:
-                    Console.WriteLine("Lựa chọn không hợp lệ!");
-                    break;
+                case "4": Bai4_TongMang(); break;
+                case "5": Bai5_TimMax(); break;
+                case "6": Bai6_DemChan(); break;
+                case "7": Bai7_TachHoTen(); break;
+                case "8": Bai8_TuDaiNhat(); break;
+                case "9": Bai9_DemChuoiKhacNull(); break;
+                case "0": return;
+                default: Console.WriteLine("Lựa chọn không hợp lệ!"); break;
             }
 
-            Console.WriteLine("\nNhấn phím bất kỳ để quay lại menu...");
+            Console.WriteLine("\nNhấn phím bất kỳ để tiếp tục...");
             Console.ReadKey();
         }
     }
@@ -121,5 +121,56 @@ class Program
             Console.WriteLine("Kết quả: Đây là chuỗi đối xứng.");
         else
             Console.WriteLine("Kết quả: Chuỗi KHÔNG đối xứng.");
+    }
+
+    static void InThongTin()
+    {
+        Console.WriteLine($"[SV: {hoTenSV} - MSV: {msv}]");
+    }
+
+    static void Bai4_TongMang()
+    {
+        InThongTin();
+        Console.Write("Nhập số phần tử n: ");
+        if (!int.TryParse(Console.ReadLine(), out int n) || n <= 0)
+        {
+            Console.WriteLine("Lỗi: Số phần tử không hợp lệ hoặc mảng chưa được khởi tạo!");
+            return;
+        }
+
+        int[] arr = new int[n];
+        int tong = 0;
+        for (int i = 0; i < n; i++)
+        {
+            Console.Write($"Nhập phần tử thứ {i}: ");
+            arr[i] = int.Parse(Console.ReadLine());
+            tong += arr[i];
+        }
+        Console.WriteLine($"Tổng các phần tử: {tong}");
+    }
+
+    static void Bai5_TimMax()
+    {
+        
+    }
+
+    static void Bai6_DemChan()
+    {
+        
+    }
+
+    static void Bai7_TachHoTen()
+    {
+        
+    }
+
+    static void Bai8_TuDaiNhat()
+    {
+        
+    }
+
+    static void Bai9_DemChuoiKhacNull()
+    {
+        
     }
 }
