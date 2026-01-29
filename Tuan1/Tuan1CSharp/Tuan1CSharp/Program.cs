@@ -180,7 +180,17 @@ class Program
 
     static void Bai7_TachHoTen()
     {
-        
+        InThongTin();
+        Console.Write("Nhập họ tên: ");
+        string input = Console.ReadLine();
+
+        if (input == null) return;
+
+        string[] words = input.Trim().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        if (words == null) return;
+
+        Console.WriteLine("Kết quả tách mảng:");
+        foreach (string w in words) Console.WriteLine(w);
     }
 
     static void Bai8_TuDaiNhat()
