@@ -86,6 +86,40 @@ class Program
     }
     static void Bai3_KiemTraDoiXung()
     {
+        Console.Write("Nhập vào chuỗi: ");
+        string input = Console.ReadLine();
 
+        if (input == null)
+        {
+            Console.WriteLine("Kết quả: Không đối xứng (Chuỗi null)");
+            return;
+        }
+
+        // Loại bỏ khoảng trắng và đưa về chữ thường để so sánh chính xác
+        string cleanString = input.Replace(" ", "").ToLower();
+
+        if (cleanString.Length == 0)
+        {
+            Console.WriteLine("Kết quả: Không đối xứng (Chuỗi rỗng)");
+            return;
+        }
+
+        bool isSymmetric = true;
+        int length = cleanString.Length;
+
+        // Thuật toán: So sánh cặp ký tự đầu - cuối lùi dần vào giữa
+        for (int i = 0; i < length / 2; i++)
+        {
+            if (cleanString[i] != cleanString[length - 1 - i])
+            {
+                isSymmetric = false;
+                break;
+            }
+        }
+
+        if (isSymmetric)
+            Console.WriteLine("Kết quả: Đây là chuỗi đối xứng.");
+        else
+            Console.WriteLine("Kết quả: Chuỗi KHÔNG đối xứng.");
     }
 }
