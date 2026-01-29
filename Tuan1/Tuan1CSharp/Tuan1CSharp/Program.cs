@@ -169,7 +169,13 @@ class Program
 
     static void Bai6_DemChan()
     {
-        
+        InThongTin();
+        int[] arr = NhapMangSoNguyen();
+        if (arr == null) { Console.WriteLine("Số phần tử chẵn: 0"); return; }
+
+        int count = 0;
+        foreach (int x in arr) if (x % 2 == 0) count++;
+        Console.WriteLine($"Số phần tử chẵn: {count}");
     }
 
     static void Bai7_TachHoTen()
