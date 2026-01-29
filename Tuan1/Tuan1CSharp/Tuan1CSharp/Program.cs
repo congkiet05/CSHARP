@@ -195,7 +195,20 @@ class Program
 
     static void Bai8_TuDaiNhat()
     {
-        
+        InThongTin();
+        Console.Write("Nhập một câu: ");
+        string input = Console.ReadLine();
+
+        if (input == null) return;
+
+        string[] words = input.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length == 0) return;
+
+        string longest = words[0];
+        foreach (string w in words)
+            if (w.Length > longest.Length) longest = w;
+
+        Console.WriteLine($"Từ dài nhất: {longest}");
     }
 
     static void Bai9_DemChuoiKhacNull()
