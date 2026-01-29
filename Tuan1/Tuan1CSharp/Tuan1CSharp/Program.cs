@@ -213,6 +213,23 @@ class Program
 
     static void Bai9_DemChuoiKhacNull()
     {
-        
+        InThongTin();
+        Console.Write("Nhập số lượng chuỗi trong mảng: ");
+        if (!int.TryParse(Console.ReadLine(), out int n) || n <= 0) return;
+
+        string[] arr = new string[n];
+        for (int i = 0; i < n; i++)
+        {
+            Console.Write($"Nhập chuỗi thứ {i} (Để trống nếu muốn giả lập rỗng): ");
+            arr[i] = Console.ReadLine();
+        }
+
+        int count = 0;
+        foreach (string s in arr)
+        {
+            // Kiểm tra khác null và khác rỗng/khoảng trắng
+            if (!string.IsNullOrWhiteSpace(s)) count++;
+        }
+        Console.WriteLine($"Số phần tử khác null và rỗng: {count}");
     }
 }
