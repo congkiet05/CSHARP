@@ -44,6 +44,20 @@ class Program
         }
     }
 
+    static int[] NhapMangSoNguyen()
+    {
+        Console.Write("Nhập số phần tử n: ");
+        if (!int.TryParse(Console.ReadLine(), out int n) || n <= 0) return null;
+
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++)
+        {
+            Console.Write($"Nhập phần tử thứ {i}: ");
+            arr[i] = int.Parse(Console.ReadLine());
+        }
+        return arr;
+    }
+
     static void Bai1_ChuanHoaHoTen()
     {
         Console.Write("Nhập vào họ tên: ");
@@ -131,27 +145,26 @@ class Program
     static void Bai4_TongMang()
     {
         InThongTin();
-        Console.Write("Nhập số phần tử n: ");
-        if (!int.TryParse(Console.ReadLine(), out int n) || n <= 0)
-        {
-            Console.WriteLine("Lỗi: Số phần tử không hợp lệ hoặc mảng chưa được khởi tạo!");
-            return;
-        }
+        int[] arr = NhapMangSoNguyen();
+        if (arr == null) { Console.WriteLine("Lỗi: Mảng chưa được khởi tạo!"); return; }
 
-        int[] arr = new int[n];
         int tong = 0;
-        for (int i = 0; i < n; i++)
-        {
-            Console.Write($"Nhập phần tử thứ {i}: ");
-            arr[i] = int.Parse(Console.ReadLine());
-            tong += arr[i];
-        }
+        foreach (int x in arr) tong += x;
         Console.WriteLine($"Tổng các phần tử: {tong}");
     }
 
     static void Bai5_TimMax()
     {
-        
+        InThongTin();
+        int[] arr = NhapMangSoNguyen();
+        if (arr == null || arr.Length == 0) return;
+
+        int max = arr[0];
+        for (int i = 1; i < arr.Length; i++)
+        {
+            if (arr[i] > max) max = arr[i];
+        }
+        Console.WriteLine($"Giá trị lớn nhất: {max}");
     }
 
     static void Bai6_DemChan()
