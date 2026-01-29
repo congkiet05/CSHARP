@@ -71,7 +71,18 @@ class Program
 
     static void Bai2_DemSoTu()
     {
+        Console.Write("Nhập vào một chuỗi: ");
+        string input = Console.ReadLine();
 
+        if (input == null)
+        {
+            Console.WriteLine("Số từ: 0");
+        }
+        else
+        {
+            string[] words = input.Trim().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            Console.WriteLine($"Số từ đếm được: {words.Length}");
+        }
     }
     static void Bai3_KiemTraDoiXung()
     {
